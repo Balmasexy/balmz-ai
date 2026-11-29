@@ -788,7 +788,7 @@ export function AdminWorkspace({ data, adminEmail }: { data: AdminOverview; admi
               </button>
             </div>
           </nav>
-      <QuickChatHelper isAdmin />
+      <QuickChatHelper />
     </main>
   );
 }
