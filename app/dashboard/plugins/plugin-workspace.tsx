@@ -12,12 +12,13 @@ type Plugin = {
   description: string;
   capabilities: string[];
   route: string;
+  access: "billing" | "info" | "customer";
   provider: string;
   externalUrl?: string;
 };
 
 const plugins: Plugin[] = [
-  { id: "openai", name: "ChatGPT / OpenAI", category: "AI", description: "Use the workspace’s shared, verified shared OpenAI connection in BALMZ AI chat. Provider credentials stay on the server.", capabilities: ["Chat", "GPT models", "Usage metering"], route: "/dashboard", access: "info", provider: "OpenAI" },
+  { id: "openai", name: "ChatGPT / OpenAI", category: "AI", description: "Use the workspace’s shared verified OpenAI connection in BALMZ AI chat. Provider credentials stay on the server.", capabilities: ["Chat", "GPT models", "Usage metering"], route: "/dashboard", access: "info", provider: "OpenAI" },
   { id: "models", name: "AI model providers", category: "AI", description: "Select any shared, tested provider model enabled for your workspace from the ChatGPT-style model selector.", capabilities: ["Chat", "Model selection", "Provider switching"], route: "/dashboard", access: "info", provider: "BALMZ AI" },
   { id: "google-gemini-tools", name: "Gemini native tools", category: "AI", description: "Use model-supported Google Search, Maps grounding, URL context and Python code execution through the connected Gemini provider.", capabilities: ["Google Search", "Google Maps", "URL context", "Code execution"], route: "/dashboard/ai-tools", access: "info", provider: "Google" },
   { id: "openai-responses", name: "OpenAI Responses tools", category: "AI", description: "Access OpenAI Responses tools such as web search, file search, image generation, Code Interpreter and authorized MCP when the model and account support them.", capabilities: ["Responses API", "Built-in tools", "Remote MCP"], route: "/dashboard/ai-tools", access: "info", provider: "OpenAI" },
