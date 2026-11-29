@@ -132,7 +132,7 @@ export function ChartGPTWorkspace() {
             </div>
             {thinkHarder ? <p className="mt-3 text-[10px] leading-5 text-slate-500">Think harder adds a structured review of data quality, chart selection, scales, labels, and visual clarity to the ChartGPT request. It is an enhanced prompt mode, not a separate reasoning model.</p> : null}
           </section>
-          <p className="px-1 text-[10px] leading-5 text-slate-600">Connect OpenAI or General Language in Super Admin → AI Connections to power this workspace. ChartGPT remains an optional dedicated provider. Each generation uses one BALMZ AI ai_messages allowance; export results you need to keep.</p>
+          <p className="px-1 text-[10px] leading-5 text-slate-600">This workspace uses the AI providers enabled for your account. Contact BALMZ AI support if generation is unavailable. ChartGPT remains an optional dedicated provider. Each generation uses one BALMZ AI ai_messages allowance; export results you need to keep.</p>
         </section>
 
         <section className="min-w-0 space-y-4">
