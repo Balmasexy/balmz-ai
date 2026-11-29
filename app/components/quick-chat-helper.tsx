@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 type ModelOption = { value: string; label: string; provider: string; modelId: string };
 type QuickMessage = { id: string; role: "user" | "assistant"; content: string };
 
-export function QuickChatHelper({ isAdmin = false, placement = "floating" }: { isAdmin?: boolean; placement?: "floating" | "sidebar" }) {
+export function QuickChatHelper({ placement = "floating" }: { placement?: "floating" | "sidebar" }) {
   const [open, setOpen] = useState(false);
   const [models, setModels] = useState<ModelOption[]>([]);
   const [model, setModel] = useState("");
@@ -53,7 +53,7 @@ export function QuickChatHelper({ isAdmin = false, placement = "floating" }: { i
     const content = draft.trim();
     if (!content || loading) return;
     if (!planActive) { setError("An active BALMZ AI plan is required to use Quick Chat."); return; }
-    if (!model) { setError("No AI model is connected. Ask the Super Admin to connect and test a provider."); return; }
+    if (!model) { setError("No AI model is connected. Contact BALMZ AI support if no model is available."); return; }
     const userMessage: QuickMessage = { id: crypto.randomUUID(), role: "user", content };
     const next = [...messages, userMessage].slice(-10);
     setMessages(next);
@@ -79,7 +79,7 @@ export function QuickChatHelper({ isAdmin = false, placement = "floating" }: { i
   }
 
   return (
-    <div className={placement === "sidebar" ? "w-full" : `fixed right-5 z-[70] ${isAdmin ? "bottom-20 sm:bottom-5" : "bottom-5"}`}>
+    <div className={placement === "sidebar" ? "w-full" : `fixed right-5 z-[70] bottom-5`}>
       {open ? (
         <section aria-label="Quick Chat helper" className={`${placement === "sidebar" ? "mb-2 flex h-[min(440px,calc(100dvh-240px))] w-full" : "mb-3 flex h-[min(540px,calc(100dvh-112px))] w-[min(390px,calc(100vw-24px))]"} flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b111c] shadow-2xl shadow-black/50`}>
           <header className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3">
@@ -103,8 +103,8 @@ export function QuickChatHelper({ isAdmin = false, placement = "floating" }: { i
           {error ? <p role="alert" className="border-t border-amber-400/15 bg-amber-400/[0.05] px-3 py-2 text-[10px] leading-4 text-amber-100">{error}</p> : null}
           <div className="border-t border-white/[0.08] p-3">
             {!planActive ? <p className="mb-2 text-[10px] text-amber-200">An active plan is needed for AI requests.</p> : null}
-            {!modelsLoading && !models.length && isAdmin ? <a href="/admin?section=ai-connections" className="mb-2 inline-flex text-[10px] font-semibold text-[var(--balmz-orange)]">Connect an AI provider</a> : null}
-            {!modelsLoading && !models.length && !isAdmin ? <p className="mb-2 text-[10px] text-slate-500">Ask your Super Admin to connect an AI provider.</p> : null}
+            
+            {!modelsLoading && !models.length ? <p className="mb-2 text-[10px] text-slate-500">Contact BALMZ AI support to report an unavailable provider.</p> : null}
             <form onSubmit={(event) => { event.preventDefault(); void send(); }} className="flex items-end gap-2 rounded-xl border border-white/10 bg-[#080d15] p-2 focus-within:border-[var(--balmz-orange)]/40">
               <textarea value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void send(); } }} rows={2} maxLength={12000} placeholder="Ask a quick question…" className="min-h-10 min-w-0 flex-1 resize-none bg-transparent px-1 py-1 text-xs leading-5 text-white outline-none placeholder:text-slate-600" />
               <button type="submit" disabled={!draft.trim() || loading || modelsLoading || !models.length || !planActive} className="rounded-lg bg-[var(--balmz-orange)] px-3 py-2 text-[10px] font-bold text-[#17100a] disabled:opacity-40">Send</button>
