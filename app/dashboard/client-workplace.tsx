@@ -81,7 +81,7 @@ function Icon({ name }: { name: "new" | "search" | "chat" | "code" | "book" | "c
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]"><path d={paths[name]} /></svg>;
 }
 
-export function ClientWorkplace({ userName, userEmail, isAdmin, planName }: { userName: string; userEmail: string; isAdmin: boolean; planName: string | null }) {
+export function ClientWorkplace({ userName, userEmail, planName }: { userName: string; userEmail: string; planName: string | null }) {
   const conversationStorageKey = `${STORAGE_KEY}:${encodeURIComponent(userEmail.trim().toLowerCase())}`;
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeId, setActiveId] = useState("");
@@ -874,15 +874,10 @@ export function ClientWorkplace({ userName, userEmail, isAdmin, planName }: { us
             <Link href="/dashboard/campaign-studio" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs text-slate-400 hover:bg-white/[0.045]">✳ Campaign Studio</Link>
             <Link href="/dashboard/usage" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs text-slate-400 hover:bg-white/[0.045]">▤ Usage and limits</Link>
             <Link href="/dashboard/billing" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs text-slate-400 hover:bg-white/[0.045]">₦ Plans & billing</Link>
-            {isAdmin ? <>
-              <Link href="/dashboard/deployments" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs text-slate-400 hover:bg-white/[0.045]"><Icon name="code" /> Deployment workplace</Link>
-              <Link href="/admin?section=terminal" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs text-slate-400 hover:bg-white/[0.045]">›_ Admin terminal</Link>
-              <Link href="/admin" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs text-slate-400 hover:bg-white/[0.045]">♙ Super Admin</Link>
-            </> : null}
           </div>
           <div className="mt-4 border-t border-white/[0.07] pt-3">
             <p className="px-2 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-600">Assistant</p>
-            <QuickChatHelper isAdmin={isAdmin} placement="sidebar" />
+            <QuickChatHelper placement="sidebar" />
           </div>
         </div>
         <div className="border-t border-white/[0.07] p-3">
@@ -908,7 +903,7 @@ export function ClientWorkplace({ userName, userEmail, isAdmin, planName }: { us
             <Link href="/dashboard/plugins" className="hidden rounded-lg px-2 py-2 text-xs text-slate-400 transition hover:bg-white/5 hover:text-white sm:inline-flex">Plugins</Link>
             <label className="flex min-w-0 items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.025] px-2.5 py-1.5 text-[10px] text-slate-500">Model <select aria-label="Choose AI model" disabled={modelsLoading || !modelOptions.length} value={model} onChange={(event) => setModel(event.target.value)} className="max-w-[150px] bg-transparent text-xs font-medium text-slate-200 outline-none disabled:opacity-60">{modelOptions.length ? modelOptions.map((option) => <option key={option.value} value={option.value}>{option.provider} · {option.label}</option>) : <option value="">{modelsLoading ? "Loading models…" : "No connected models"}</option>}</select></label>
             <button type="button" onClick={() => void refreshModels()} disabled={modelsLoading} className="hidden rounded-lg border border-white/[0.08] px-2.5 py-2 text-[10px] font-medium text-slate-400 hover:border-[var(--balmz-orange)]/40 hover:text-white disabled:opacity-40 sm:inline-flex">{modelsLoading ? "Loading…" : "Refresh models"}</button>
-            {!modelsLoading && !modelOptions.length ? <Link href={isAdmin ? "/admin?section=ai-connections" : "/dashboard/plugins"} className="hidden rounded-lg bg-[var(--balmz-orange)]/[0.09] px-2.5 py-2 text-[10px] font-semibold text-[var(--balmz-orange)] hover:bg-[var(--balmz-orange)]/[0.15] sm:inline-flex">{isAdmin ? "Connect provider" : "Provider setup"}</Link> : null}
+            {!modelsLoading && !modelOptions.length ? <Link href="/dashboard/plugins" className="hidden rounded-lg bg-[var(--balmz-orange)]/[0.09] px-2.5 py-2 text-[10px] font-semibold text-[var(--balmz-orange)] hover:bg-[var(--balmz-orange)]/[0.15] sm:inline-flex">Browse integrations</Link> : null}
             <Link href="/dashboard/settings" aria-label="Open profile settings" className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--balmz-orange)]/15 text-xs font-bold text-[var(--balmz-orange)]">{userName.trim().slice(0, 1).toUpperCase() || "B"}</Link>
           </div>
         </header>
@@ -919,8 +914,8 @@ export function ClientWorkplace({ userName, userEmail, isAdmin, planName }: { us
             <Link href="/dashboard/billing" className="shrink-0 rounded-lg bg-[var(--balmz-orange)] px-3 py-2 text-[10px] font-semibold text-[#17100a]">View plans</Link>
           </div> : null}
           {!modelsLoading && !modelOptions.length ? <div className="mx-auto mt-4 flex w-[calc(100%-2rem)] max-w-3xl flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--balmz-orange)]/20 bg-[var(--balmz-orange)]/[0.07] px-4 py-3">
-            <div><p className="text-xs font-semibold text-slate-200">No chat model is connected</p><p className="mt-1 text-[10px] leading-5 text-slate-500">{modelsMessage || "A Super Admin must connect and test an AI provider before chat can start."}</p></div>
-            {isAdmin ? <Link href="/admin?section=ai-connections" className="shrink-0 rounded-lg bg-[var(--balmz-orange)] px-3 py-2 text-[10px] font-semibold text-[#17100a]">Connect a provider</Link> : <span className="text-[10px] text-slate-500">Ask your administrator to configure a provider</span>}
+            <div><p className="text-xs font-semibold text-slate-200">No chat model is connected</p><p className="mt-1 text-[10px] leading-5 text-slate-500">{modelsMessage || "No AI provider is currently available. Please contact BALMZ AI support."}</p></div>
+            <span className="text-[10px] text-slate-500">Contact BALMZ AI support to report this issue.</span>
           </div> : null}
           {!hasMessages ? <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-4 py-10 sm:px-8">
             <div className="mx-auto mb-8 max-w-2xl text-center">
