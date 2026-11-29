@@ -481,7 +481,7 @@ export function ClientWorkplace({ userName, userEmail, planName }: { userName: s
     const wantsImage = /\b(create|generate|draw|make|design|render|produce)\b.{0,60}\b(image|picture|illustration|artwork|logo|photo)\b/i.test(text);
     const mediaMode = wantsVideo ? (attachments.length ? "image-to-video" : "text-to-video") : wantsImage ? "image" : null;
     if (!mediaMode && (!model || !modelOptions.some((option) => option.value === model))) {
-      setNotice(modelsMessage || "No AI model is connected yet. Ask the Super Admin to connect and test a provider in AI connections.");
+      setNotice(modelsMessage || "No AI model is connected yet. No AI model is currently available. Please contact BALMZ AI support.");
       return;
     }
 
