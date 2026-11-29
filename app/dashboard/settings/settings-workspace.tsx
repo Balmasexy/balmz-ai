@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SignOutButton } from "@/app/components/sign-out-button";
 import { NativeCapabilitiesSection } from "./native-capabilities";
 
-type Props = { name: string; email: string; planName: string | null; isAdmin: boolean };
+type Props = { name: string; email: string; planName: string | null };
 type SettingRow = { id: string; icon: string; label: string; value: string; href?: string; muted?: boolean };
 
 const rowStyle = "flex min-h-[70px] w-full items-center gap-4 px-5 text-left transition hover:bg-white/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--balmz-orange)]";
@@ -36,7 +36,7 @@ function SettingGroup({ items }: { items: SettingRow[] }) {
   );
 }
 
-export function SettingsWorkspace({ name, email, planName, isAdmin }: Props) {
+export function SettingsWorkspace({ name, email, planName }: Props) {
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
   const accountRows = useMemo(() => rows.filter((item) => !query || (item.label + " " + item.value).toLowerCase().includes(query)), [query]);
@@ -75,12 +75,6 @@ export function SettingsWorkspace({ name, email, planName, isAdmin }: Props) {
           <NativeCapabilitiesSection />
           <p className="px-1 pt-5 text-sm text-white/60">Preferences</p>
           <SettingGroup items={appearanceRows} />
-          {isAdmin ? <>
-            <p className="px-1 pt-5 text-sm text-white/60">Administration</p>
-            <SettingGroup items={[
-              { id: "admin", icon: "⌘", label: "Super Admin workplace", value: "Manage", href: "/admin" },
-            ].filter((item) => !query || (item.label + " " + item.value).toLowerCase().includes(query))} />
-          </> : null}
           <div className="flex flex-wrap items-center justify-between gap-3 px-1 pt-2 text-[11px] text-white/35">
             <span>Signed in as {email}</span>
             <span>Current plan: {planName || "None"}</span>
