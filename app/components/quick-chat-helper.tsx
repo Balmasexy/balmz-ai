@@ -53,7 +53,7 @@ export function QuickChatHelper({ placement = "floating" }: { placement?: "float
     const content = draft.trim();
     if (!content || loading) return;
     if (!planActive) { setError("An active BALMZ AI plan is required to use Quick Chat."); return; }
-    if (!model) { setError("No AI model is connected. Contact BALMZ AI support if no model is available."); return; }
+    if (!model) { setError("No AI model is currently available. Contact BALMZ AI support."); return; }
     const userMessage: QuickMessage = { id: crypto.randomUUID(), role: "user", content };
     const next = [...messages, userMessage].slice(-10);
     setMessages(next);
@@ -79,7 +79,7 @@ export function QuickChatHelper({ placement = "floating" }: { placement?: "float
   }
 
   return (
-    <div className={placement === "sidebar" ? "w-full" : `fixed right-5 z-[70] bottom-5`}>
+    <div className={placement === "sidebar" ? "w-full" : "fixed bottom-5 right-5 z-[70]"}>
       {open ? (
         <section aria-label="Quick Chat helper" className={`${placement === "sidebar" ? "mb-2 flex h-[min(440px,calc(100dvh-240px))] w-full" : "mb-3 flex h-[min(540px,calc(100dvh-112px))] w-[min(390px,calc(100vw-24px))]"} flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b111c] shadow-2xl shadow-black/50`}>
           <header className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3">
