@@ -27,6 +27,7 @@ test("customer settings and ChartGPT do not expose admin navigation", () => {
   const settings = source("app/dashboard/settings/settings-workspace.tsx");
   const charts = source("app/dashboard/charts/chartgpt-workspace.tsx");
   const campaign = source("app/dashboard/campaign-studio/page.tsx");
+  const aiTools = source("app/dashboard/ai-tools/ai-tools-workspace.tsx");
   assert.doesNotMatch(settings, /isAdmin|\/admin|Super Admin/);
   assert.doesNotMatch(charts, /isAdmin|\/admin|Super Admin/);
   assert.doesNotMatch(campaign, /isAdmin|\/admin|Super Admin/);
