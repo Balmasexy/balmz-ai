@@ -91,9 +91,7 @@ export function PluginWorkspace({ planName }: { planName: string | null }) {
                 <span className="text-[10px] text-slate-500">{plugin.access === "customer" ? "Your account" : plugin.access === "billing" ? "Billing workspace" : "Workspace feature"}</span>
                 <div className="flex items-center gap-2">
                   {plugin.externalUrl ? <button type="button" onClick={() => void openNativeBrowser(plugin.externalUrl!).catch(() => showNativeToast("Could not open the provider website."))} className="rounded-lg border border-white/10 px-3 py-2 text-[10px] text-slate-400 hover:text-white">Docs</button> : null}
-                  {false
-                    ? <span className="hidden">Ask administrator</span>
-                    : <Link href={plugin.route} className="rounded-lg bg-[var(--balmz-orange)] px-3 py-2 text-[10px] font-semibold text-[#17100a] transition hover:brightness-110">{plugin.access === "customer" ? "Connect account" : plugin.access === "billing" ? "Open" : "Open tool"}</Link>}
+                  <Link href={plugin.route} className="rounded-lg bg-[var(--balmz-orange)] px-3 py-2 text-[10px] font-semibold text-[#17100a] transition hover:brightness-110">{plugin.access === "customer" ? "Connect account" : plugin.access === "billing" ? "Open" : "Open tool"}</Link>
                 </div>
               </div>
             </article>
@@ -104,7 +102,7 @@ export function PluginWorkspace({ planName }: { planName: string | null }) {
 
         <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0d1420] p-5 sm:p-6">
           <p className="text-sm font-semibold text-white">How plugin connections work</p>
-          <p className="mt-2 text-xs leading-6 text-slate-400">BALMZ AI uses explicit tool registrations and server-side connectors. A directory listing is not proof that a service is connected. Admin-managed integrations must pass their connection test before they become usable; external credentials are never sent to the browser as plain text.</p>
+          <p className="mt-2 text-xs leading-6 text-slate-400">BALMZ AI uses explicit tool registrations and server-side connectors. A directory listing is not proof that a service is connected. Shared integrations must pass their connection test before they become usable; external credentials are never sent to the browser as plain text.</p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link href="/dashboard/billing" className="rounded-xl border border-white/10 px-4 py-2.5 text-xs text-slate-300 hover:bg-white/5">Plans and billing</Link>
             
