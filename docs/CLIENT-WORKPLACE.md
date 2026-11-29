@@ -6,9 +6,14 @@ The authenticated `/dashboard` route is a responsive chat workspace with:
 - A collapsible conversation sidebar, new-chat action and account-scoped conversation search.
 - A central assistant conversation view, copy actions, prompt starters and responsive composer.
 - Mobile navigation, photo/camera attachments, offline queueing and retry support.
-- Account identity, subscription status and a Super Admin link when the server confirms the user's role.
+- Account identity, subscription status and personal account settings.
+- Client-only navigation: provider configuration, deployments, staff tools and Super Admin controls are not rendered in the customer workplace.
 
 The browser keeps an account-scoped local copy in local storage so drafts and recent conversations remain available on that device. The workspace synchronizes conversation metadata and text messages with Neon when the authenticated conversation endpoints are available. Local history is imported through `POST /api/ai/conversations`; the server list and per-conversation endpoints are owner-scoped. Clearing browser storage removes that device's local copy, but does not delete rows already synchronized to Neon.
+
+## Privileged workspace boundary
+
+The customer dashboard does not accept or render an administrator-role prop. It does not show links to `/admin`, the deployment workplace, provider-secret management or administrative terminals. The `/admin` workspace remains a separate server-authorized route for Super Admins; hiding a link is not an authorization control. Every administrative page and API must continue to enforce its own server-side role check. Customer-facing model discovery exposes only safe provider/model metadata and never provider credentials.
 
 ## Chat and provider request path
 
