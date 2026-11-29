@@ -31,6 +31,7 @@ test("customer settings and ChartGPT do not expose admin navigation", () => {
   assert.doesNotMatch(settings, /isAdmin|\/admin|Super Admin/);
   assert.doesNotMatch(charts, /isAdmin|\/admin|Super Admin/);
   assert.doesNotMatch(campaign, /isAdmin|\/admin|Super Admin/);
+  assert.doesNotMatch(aiTools, /\\/admin|Super Admin/);
 });
 
 test("super-admin route remains separately protected on the server", () => {
