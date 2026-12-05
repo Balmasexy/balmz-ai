@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, feat/super-admin-storage-render-workplace]
+    branches: [main, feat/super-admin-storage-render-workplace, feat/balmz-explorer-readiness]
   workflow_dispatch:
 
 permissions:
@@ -26,6 +26,7 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
         with:
+          version: 10.14.0
           package_json_file: package.json
 
       - name: Set up Node.js
